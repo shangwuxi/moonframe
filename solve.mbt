@@ -8,6 +8,8 @@ pub struct Solution {
   applied : Array[Double]
   stiffness : Array[Double]
   restrained : Array[Bool]
+  distributed : Array[(Double, Double)]
+  springs : Array[(Int32, Double)]
 }
 
 ///|
@@ -84,6 +86,8 @@ pub fn Model::solve(
     applied,
     stiffness: k,
     restrained: fixed,
+    distributed: loads.uniform.copy(),
+    springs: self.springs.copy(),
   })
 }
 
