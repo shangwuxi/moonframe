@@ -31,7 +31,6 @@ pub fn Solution::equilibrium(
   let mut fy = 0.0
   let mut moment = 0.0
   let mut max_residual = 0.0
-  let mut total_energy = 0.0
   let mut spring_energy = 0.0
   for (i, k) in self.springs {
     spring_energy += 0.5 * k * self.displacement[i] * self.displacement[i]
@@ -39,12 +38,6 @@ pub fn Solution::equilibrium(
   for i in 0..<n {
     if !self.restrained[i] {
       max_residual = max_residual.max(self.reactions[i].abs())
-    }
-    for j in 0..<n {
-      total_energy += 0.5 *
-        self.displacement[i] *
-        self.stiffness[i * n + j] *
-        self.displacement[j]
     }
   }
   for node in 0..<self.nodes.length() {
@@ -62,7 +55,10 @@ pub fn Solution::equilibrium(
       self.nodes[node].x * y -
       self.nodes[node].y * x
   }
-  let strain_energy = total_energy - spring_energy
+  let strain_energy = match self.member_strain_energy() {
+    Ok(e) => e
+    Err(e) => return Err(e)
+  }
   if ![fx, fy, moment, max_residual, strain_energy, spring_energy].all(finite) {
     return Err(Numerical("diagnostic accumulation overflow"))
   }
