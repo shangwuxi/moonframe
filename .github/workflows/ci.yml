@@ -1,0 +1,19 @@
+name: acceptance
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [wasm-gc, wasm, js, native]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact RC2 toolchain
+        run: bash tools/install-ci.sh
+      - name: Check build test and workflows
+        run: python3 tools/validate.py ${{ matrix.target }}
