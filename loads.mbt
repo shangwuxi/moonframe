@@ -3,11 +3,17 @@
 /// Mutations accumulate, with overflow checks before changing state.
 pub struct LoadCase {
   forces : Array[Double]
+  geometry : Array[(Int32, Int32, Axis)]
+  uniform : Array[(Double, Double)]
 }
 
 ///|
 pub fn Model::load_case(self : Model) -> LoadCase {
-  { forces: Array::make(self.node_count() * 3, 0.0), }
+  {
+    forces: Array::make(self.node_count() * 3, 0.0),
+    geometry: self.members.map(b => (b.start, b.end, b.axis)),
+    uniform: Array::make(self.member_count(), (0.0, 0.0)),
+  }
 }
 
 ///|
@@ -57,5 +63,9 @@ pub fn LoadCase::scaled(
   if !forces.all(finite) {
     return Err(Numerical("scaled load overflow"))
   }
-  Ok({ forces, })
+  let uniform = self.uniform.map(q => (q.0 * factor, q.1 * factor))
+  if !uniform.all(q => finite(q.0) && finite(q.1)) {
+    return Err(Numerical("uniform load scale overflow"))
+  }
+  Ok({ forces, geometry: self.geometry.copy(), uniform, })
 }

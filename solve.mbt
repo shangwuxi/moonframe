@@ -20,6 +20,13 @@ pub fn Model::solve(
   if supports.size != n || loads.forces.length() != n {
     return Err(Invalid("topology changed since supports/load case creation"))
   }
+  if loads.geometry.length() != self.member_count() {
+    return Err(Invalid("member topology changed since load case creation"))
+  }
+  let applied = match loads.equivalent_vector() {
+    Ok(f) => f
+    Err(e) => return Err(e)
+  }
   let k = match self.stiffness() {
     Ok(k) => k
     Err(e) => return Err(e)
@@ -41,7 +48,7 @@ pub fn Model::solve(
   let rhs = Array::make(nf, 0.0)
   for i in 0..<nf {
     let row = free[i]
-    rhs[i] = loads.forces[row]
+    rhs[i] = applied[row]
     for j in 0..<n {
       if fixed[j] {
         rhs[i] -= k[row * n + j] * u[j]
@@ -60,7 +67,7 @@ pub fn Model::solve(
   }
   let residual = Array::make(n, 0.0)
   for i in 0..<n {
-    let mut r = -loads.forces[i]
+    let mut r = -applied[i]
     for j in 0..<n {
       r += k[i * n + j] * u[j]
     }
@@ -74,7 +81,7 @@ pub fn Model::solve(
     bars: self.members.copy(),
     displacement: u,
     reactions: residual,
-    applied: loads.forces.copy(),
+    applied,
     stiffness: k,
     restrained: fixed,
   })
