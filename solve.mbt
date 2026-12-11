@@ -25,7 +25,7 @@ pub fn Model::solve(
   if loads.geometry.length() != self.member_count() {
     return Err(Invalid("member topology changed since load case creation"))
   }
-  let applied = match loads.equivalent_vector() {
+  let applied = match self.effective_loads(loads) {
     Ok(f) => f
     Err(e) => return Err(e)
   }

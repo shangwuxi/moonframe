@@ -6,6 +6,8 @@ pub struct Member {
   end : Int32
   axis : Axis
   section : Section
+  release_start : Bool
+  release_end : Bool
 }
 
 ///|
@@ -97,7 +99,14 @@ pub fn Model::add_member(
     Ok(_) => ()
   }
   let index = self.members.length()
-  self.members.push({ start, end, axis, section, })
+  self.members.push({
+    start,
+    end,
+    axis,
+    section,
+    release_start: false,
+    release_end: false,
+  })
   Ok(index)
 }
 

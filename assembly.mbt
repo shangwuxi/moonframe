@@ -12,7 +12,17 @@ pub fn Model::stiffness(self : Model) -> Result[Array[Double], FrameError] {
       Ok(k) => k
       Err(e) => return Err(e)
     }
-    let kg = match rotate_stiffness(bar.axis, kl) {
+    let condensed = match
+      condense_rotations(
+        kl,
+        Array::make(6, 0.0),
+        bar.release_start,
+        bar.release_end,
+      ) {
+      Ok(c) => c
+      Err(e) => return Err(e)
+    }
+    let kg = match rotate_stiffness(bar.axis, condensed.0) {
       Ok(k) => k
       Err(e) => return Err(e)
     }
