@@ -1,0 +1,212 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "shangwuxi/moonframe"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn combine(Array[(Double, LoadCase)]) -> Result[LoadCase, FrameError]
+
+pub fn condense_rotations(Array[Double], Array[Double], Bool, Bool) -> Result[(Array[Double], Array[Double]), FrameError]
+
+pub fn element_stiffness(Axis, Section) -> Result[Array[Double], FrameError]
+
+pub fn export_analysis(Model, Supports, LoadCase) -> Result[String, FrameError]
+
+pub fn force_envelope(Array[Solution], Int32, Array[Double]) -> Result[Array[ForceEnvelope], FrameError]
+
+pub fn import_analysis(String) -> Result[Analysis, FrameError]
+
+pub fn nearly_equal(Double, Double, atol? : Double, rtol? : Double) -> Bool
+
+pub fn rotate_stiffness(Axis, Array[Double]) -> Result[Array[Double], FrameError]
+
+pub fn solve_dense(Array[Double], Array[Double]) -> Result[Array[Double], FrameError]
+
+pub fn uniform_vector(Axis, Double, Double) -> Result[Array[Double], FrameError]
+
+// Errors
+
+// Types and methods
+pub struct Analysis {
+  model : Model
+  supports : Supports
+  loads : LoadCase
+}
+pub fn Analysis::solve(Self) -> Result[Solution, FrameError]
+
+#derive(Eq, @debug.Debug)
+pub struct Axis {
+  length : Double
+  c : Double
+  s : Double
+}
+pub fn Axis::between(Point, Point) -> Result[Self, FrameError]
+pub fn Axis::global_vector(Self, Array[Double]) -> Result[Array[Double], FrameError]
+pub fn Axis::local_vector(Self, Array[Double]) -> Result[Array[Double], FrameError]
+pub fn Axis::to_global(Self, Double, Double) -> (Double, Double)
+pub fn Axis::to_local(Self, Double, Double) -> (Double, Double)
+
+#derive(@debug.Debug)
+pub struct Deflection {
+  x : Double
+  axial : Double
+  transverse : Double
+  rotation : Double
+  global_x : Double
+  global_y : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Dof {
+  X
+  Y
+  Rz
+}
+pub fn Dof::offset(Self) -> Int32
+
+#derive(@debug.Debug)
+pub struct Equilibrium {
+  force_x : Double
+  force_y : Double
+  moment_origin : Double
+  max_free_residual : Double
+  strain_energy : Double
+  spring_energy : Double
+}
+
+#derive(@debug.Debug)
+pub struct Extreme {
+  value : Double
+  case_index : Int32
+}
+
+#derive(@debug.Debug)
+pub struct ForceEnvelope {
+  x : Double
+  axial : Range
+  shear : Range
+  moment : Range
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FrameError {
+  Invalid(String)
+  Singular(Int32)
+  Numerical(String)
+  Limit(String)
+}
+
+pub struct LoadCase {
+  forces : Array[Double]
+  geometry : Array[(Int32, Int32, Axis)]
+  uniform : Array[(Double, Double)]
+}
+pub fn LoadCase::add_nodal(Self, Int32, Double, Double, Double) -> Result[Unit, FrameError]
+pub fn LoadCase::add_uniform(Self, Int32, Double, Double) -> Result[Unit, FrameError]
+pub fn LoadCase::add_uniform_global(Self, Int32, Double, Double) -> Result[Unit, FrameError]
+pub fn LoadCase::equivalent_vector(Self) -> Result[Array[Double], FrameError]
+pub fn LoadCase::nodal_vector(Self) -> Array[Double]
+pub fn LoadCase::node_count(Self) -> Int32
+pub fn LoadCase::scaled(Self, Double) -> Result[Self, FrameError]
+
+#derive(@debug.Debug)
+pub struct Member {
+  start : Int32
+  end : Int32
+  axis : Axis
+  section : Section
+  release_start : Bool
+  release_end : Bool
+}
+pub fn Member::dofs(Self) -> Array[Int32]
+
+pub struct Model {
+  nodes : Array[Point]
+  members : Array[Member]
+  springs : Array[(Int32, Double)]
+}
+pub fn Model::add_member(Self, Int32, Int32, Section) -> Result[Int32, FrameError]
+pub fn Model::add_node(Self, Double, Double) -> Result[Int32, FrameError]
+pub fn Model::add_spring(Self, Int32, Dof, Double) -> Result[Unit, FrameError]
+pub fn Model::effective_loads(Self, LoadCase) -> Result[Array[Double], FrameError]
+pub fn Model::get_member(Self, Int32) -> Result[Member, FrameError]
+pub fn Model::load_case(Self) -> LoadCase
+pub fn Model::member_count(Self) -> Int32
+pub fn Model::new() -> Self
+pub fn Model::node(Self, Int32) -> Result[Point, FrameError]
+pub fn Model::node_count(Self) -> Int32
+pub fn Model::release(Self, Int32, Bool, Bool) -> Result[Unit, FrameError]
+pub fn Model::solve(Self, Supports, LoadCase) -> Result[Solution, FrameError]
+pub fn Model::stiffness(Self) -> Result[Array[Double], FrameError]
+pub fn Model::supports(Self) -> Supports
+
+#derive(Eq, @debug.Debug)
+pub struct Point {
+  x : Double
+  y : Double
+}
+pub fn Point::new(Double, Double) -> Result[Self, FrameError]
+
+#derive(@debug.Debug)
+pub struct Range {
+  minimum : Extreme
+  maximum : Extreme
+}
+
+#derive(Eq, @debug.Debug)
+pub struct Section {
+  young : Double
+  area : Double
+  inertia : Double
+}
+pub fn Section::ea(Self) -> Double
+pub fn Section::ei(Self) -> Double
+pub fn Section::new(Double, Double, Double) -> Result[Self, FrameError]
+
+#derive(@debug.Debug)
+pub struct SectionForce {
+  x : Double
+  axial : Double
+  shear : Double
+  moment : Double
+}
+
+pub struct Solution {
+  nodes : Array[Point]
+  bars : Array[Member]
+  displacement : Array[Double]
+  reactions : Array[Double]
+  applied : Array[Double]
+  stiffness : Array[Double]
+  restrained : Array[Bool]
+  distributed : Array[(Double, Double)]
+  springs : Array[(Int32, Double)]
+}
+pub fn Solution::deflection(Self, Int32, Double) -> Result[Deflection, FrameError]
+pub fn Solution::deflection_diagram(Self, Int32, Int32) -> Result[Array[Deflection], FrameError]
+pub fn Solution::displacement_at(Self, Int32, Dof) -> Result[Double, FrameError]
+pub fn Solution::displacements(Self) -> Array[Double]
+pub fn Solution::equilibrium(Self) -> Result[Equilibrium, FrameError]
+pub fn Solution::force_critical_stations(Self, Int32) -> Result[Array[Double], FrameError]
+pub fn Solution::force_diagram(Self, Int32, Int32) -> Result[Array[SectionForce], FrameError]
+pub fn Solution::member_displacements(Self, Int32) -> Result[Array[Double], FrameError]
+pub fn Solution::member_end_forces(Self, Int32) -> Result[Array[Double], FrameError]
+pub fn Solution::member_strain_energy(Self) -> Result[Double, FrameError]
+pub fn Solution::reaction_at(Self, Int32, Dof) -> Result[Double, FrameError]
+pub fn Solution::reaction_vector(Self) -> Array[Double]
+pub fn Solution::section_force(Self, Int32, Double) -> Result[SectionForce, FrameError]
+pub fn Solution::spring_reactions(Self) -> Array[Double]
+
+pub struct Supports {
+  size : Int32
+  values : Array[(Int32, Double)]
+}
+pub fn Supports::entries(Self) -> Array[(Int32, Double)]
+pub fn Supports::fixed(Self, Int32) -> Result[Unit, FrameError]
+pub fn Supports::prescribe(Self, Int32, Dof, Double) -> Result[Unit, FrameError]
+
+// Type aliases
+
+// Traits
