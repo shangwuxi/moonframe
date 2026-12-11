@@ -13,9 +13,9 @@ pub struct Member {
 ///|
 /// Mutable builder with bounded topology. Solves later snapshot all model arrays.
 pub struct Model {
-  nodes : Array[Point]
-  members : Array[Member]
-  springs : Array[(Int32, Double)]
+  priv nodes : Array[Point]
+  priv members : Array[Member]
+  priv springs : Array[(Int32, Double)]
 }
 
 ///|

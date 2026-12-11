@@ -2,9 +2,9 @@
 /// A reusable load vector for a fixed node count. Positive moments are CCW.
 /// Mutations accumulate, with overflow checks before changing state.
 pub struct LoadCase {
-  forces : Array[Double]
-  geometry : Array[(Int32, Int32, Axis)]
-  uniform : Array[(Double, Double)]
+  priv forces : Array[Double]
+  priv geometry : Array[(Int32, Int32, Axis)]
+  priv uniform : Array[(Double, Double)]
 }
 
 ///|

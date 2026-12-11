@@ -99,9 +99,7 @@ pub(all) enum FrameError {
 }
 
 pub struct LoadCase {
-  forces : Array[Double]
-  geometry : Array[(Int32, Int32, Axis)]
-  uniform : Array[(Double, Double)]
+  // private fields
 }
 pub fn LoadCase::add_nodal(Self, Int32, Double, Double, Double) -> Result[Unit, FrameError]
 pub fn LoadCase::add_uniform(Self, Int32, Double, Double) -> Result[Unit, FrameError]
@@ -123,9 +121,7 @@ pub struct Member {
 pub fn Member::dofs(Self) -> Array[Int32]
 
 pub struct Model {
-  nodes : Array[Point]
-  members : Array[Member]
-  springs : Array[(Int32, Double)]
+  // private fields
 }
 pub fn Model::add_member(Self, Int32, Int32, Section) -> Result[Int32, FrameError]
 pub fn Model::add_node(Self, Double, Double) -> Result[Int32, FrameError]
@@ -174,15 +170,7 @@ pub struct SectionForce {
 }
 
 pub struct Solution {
-  nodes : Array[Point]
-  bars : Array[Member]
-  displacement : Array[Double]
-  reactions : Array[Double]
-  applied : Array[Double]
-  stiffness : Array[Double]
-  restrained : Array[Bool]
-  distributed : Array[(Double, Double)]
-  springs : Array[(Int32, Double)]
+  // private fields
 }
 pub fn Solution::deflection(Self, Int32, Double) -> Result[Deflection, FrameError]
 pub fn Solution::deflection_diagram(Self, Int32, Int32) -> Result[Array[Deflection], FrameError]
@@ -200,8 +188,7 @@ pub fn Solution::section_force(Self, Int32, Double) -> Result[SectionForce, Fram
 pub fn Solution::spring_reactions(Self) -> Array[Double]
 
 pub struct Supports {
-  size : Int32
-  values : Array[(Int32, Double)]
+  // private fields
 }
 pub fn Supports::entries(Self) -> Array[(Int32, Double)]
 pub fn Supports::fixed(Self, Int32) -> Result[Unit, FrameError]

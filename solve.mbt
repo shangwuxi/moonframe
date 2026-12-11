@@ -1,15 +1,14 @@
 ///|
 /// Immutable solve snapshot. Array fields are package-private; query methods copy.
 pub struct Solution {
-  nodes : Array[Point]
-  bars : Array[Member]
-  displacement : Array[Double]
-  reactions : Array[Double]
-  applied : Array[Double]
-  stiffness : Array[Double]
-  restrained : Array[Bool]
-  distributed : Array[(Double, Double)]
-  springs : Array[(Int32, Double)]
+  priv nodes : Array[Point]
+  priv bars : Array[Member]
+  priv displacement : Array[Double]
+  priv reactions : Array[Double]
+  priv applied : Array[Double]
+  priv restrained : Array[Bool]
+  priv distributed : Array[(Double, Double)]
+  priv springs : Array[(Int32, Double)]
 }
 
 ///|
@@ -84,7 +83,6 @@ pub fn Model::solve(
     displacement: u,
     reactions: residual,
     applied,
-    stiffness: k,
     restrained: fixed,
     distributed: loads.uniform.copy(),
     springs: self.springs.copy(),

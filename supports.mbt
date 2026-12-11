@@ -1,8 +1,8 @@
 ///|
 /// Prescribed translations/rotations. Nonzero values model support settlements.
 pub struct Supports {
-  size : Int32
-  values : Array[(Int32, Double)]
+  priv size : Int32
+  priv values : Array[(Int32, Double)]
 }
 
 ///|
