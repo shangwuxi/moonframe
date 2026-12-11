@@ -1,0 +1,5 @@
+import {
+  "shangwuxi/moonframe",
+}
+
+pkgtype(kind: "executable")
