@@ -13,11 +13,12 @@ pub struct Member {
 pub struct Model {
   nodes : Array[Point]
   members : Array[Member]
+  springs : Array[(Int32, Double)]
 }
 
 ///|
 pub fn Model::new() -> Model {
-  { nodes: [], members: [], }
+  { nodes: [], members: [], springs: [], }
 }
 
 ///|

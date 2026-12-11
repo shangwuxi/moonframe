@@ -23,6 +23,9 @@ pub fn Model::stiffness(self : Model) -> Result[Array[Double], FrameError] {
       }
     }
   }
+  for (i, stiffness) in self.springs {
+    matrix[i * n + i] += stiffness
+  }
   if !matrix.all(finite) {
     return Err(Numerical("assembled stiffness overflow"))
   }
