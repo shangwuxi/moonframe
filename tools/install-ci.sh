@@ -9,7 +9,7 @@ echo 'bfc70b6806cc3f4bee8a15ef5ead4b74f152982801168cee663de4cc77d2d4ca  '"$root/
 echo '34512ac4ba2847b4c372424dd068baf82a862a7c103bedac259f5b977cff8b64  '"$root/core.tar.gz" | sha256sum --check
 tar -xzf "$root/toolchain.tar.gz" -C "$root"
 tar -xzf "$root/core.tar.gz" -C "$root/lib"
-chmod u+x "$root/bin/moon" "$root/bin/moonc" "$root/bin/moonrun" "$root/bin/moon-wasm-opt"
+find "$root/bin" -type f -exec chmod u+x {} +
 export MOON_HOME="$root" MOON_TOOLCHAIN_ROOT="$root"
 export PATH="$root/bin:$PATH"
 moon -C "$root/lib/core" bundle --all

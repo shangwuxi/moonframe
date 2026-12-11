@@ -13,7 +13,7 @@ pub fn Analysis::solve(self : Analysis) -> Result[Solution, FrameError] {
 
 ///|
 /// JSON schema v1 uses fixed-size numeric tuples, rejecting extra fields, invalid
-/// indexes, duplicate prescriptions and non-finite numbers. Input <= 1 MiB, depth128.
+/// indexes, conflicting prescriptions and non-finite numbers. Input <= 1 MiB, depth128.
 /// Required keys: version,nodes,members,supports,nodal,uniform,springs.
 /// members: [start,end,E,A,I,releaseStart(0/1),releaseEnd(0/1)].
 pub fn import_analysis(text : String) -> Result[Analysis, FrameError] {
@@ -213,7 +213,7 @@ fn dof_number(number : Double) -> Result[Dof, FrameError] {
 }
 
 ///|
-/// Canonical JSON with stable object key ordering from the core serializer.
+/// JSON schema v1; object key ordering is not part of the public contract.
 /// Exports accumulated loads, not the sequence in which a caller added them.
 pub fn export_analysis(
   model : Model,

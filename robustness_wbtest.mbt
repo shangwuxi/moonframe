@@ -102,3 +102,10 @@ test "rotated cantilever is objective under coordinate rotation" {
     assert_true(nearly_equal(e.moment_origin, 0.0))
   }
 }
+
+///|
+test "empty dense systems still validate matrix dimensions" {
+  assert_eq(solve_dense([], []), Ok([]))
+  assert_true(solve_dense([1.0], []) is Err(Invalid(_)))
+  assert_true(solve_dense([0.0 / 0.0], []) is Err(Invalid(_)))
+}

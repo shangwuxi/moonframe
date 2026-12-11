@@ -7,14 +7,14 @@ pub fn solve_dense(
   rhs : Array[Double],
 ) -> Result[Array[Double], FrameError] {
   let n = rhs.length()
-  if n == 0 {
-    return Ok([])
-  }
   if n > 384 {
     return Err(Limit("dense solve supports at most 384 unknowns"))
   }
   if matrix.length() != n * n {
     return Err(Invalid("matrix size does not match rhs"))
+  }
+  if n == 0 {
+    return Ok([])
   }
   if !matrix.all(finite) || !rhs.all(finite) {
     return Err(Invalid("nonfinite system entry"))
